@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trainline API",
-    "version": "2026-11-27",
+    "version": "2026-12-02",
     "description": "Train ticket fares and departure times between any two stations on Trainline (thetrainline.com).\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/thetrainline",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "fares",
         "summary": "Fares",
-        "description": "The fare window between two places: origin, destination, the window's dates, its cheapest day and price, and `days`, the list of priced days in date order, each with its cheapest single (one-way) fare and the departure times of the cheapest trains. Days Trainline holds no fare data for may be missing or come back with date and cheapest_price null.\n\nEach successful request uses 5 credits.",
+        "description": "The fare window between two places: the cheapest single (one-way) fare per day, with the cheapest day and price.\n\ndays is in date order, each day with the departure times of the cheapest trains. Days Trainline holds no fare data for may be missing or come back with date and cheapest_price null.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {

@@ -40,9 +40,10 @@ public class TrainlineClient
         _http = http ?? new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
     }
 
-    // The fare window between two places: origin, destination, the window's dates, its
-    // cheapest day and price, and `days`, the list of priced days in date order, each with
-    // its cheapest single (one-way) fare and the departure times of the cheapest trains.
+    // The fare window between two places: the cheapest single (one-way) fare per day, with
+    // the cheapest day and price.
+    //
+    // days is in date order, each day with the departure times of the cheapest trains.
     // Days Trainline holds no fare data for may be missing or come back with date and
     // cheapest_price null.
     //

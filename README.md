@@ -152,7 +152,7 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /fares`](#get-fares) | The fare window between two places: origin, destination, the window's dates, its cheapest day and price, and `days`, the list of priced days in date order, each with its cheapest single (one-way) fare and the departure times of the cheapest trains. | 5 |
+| [`GET /fares`](#get-fares) | The fare window between two places: the cheapest single (one-way) fare per day, with the cheapest day and price. | 5 |
 | [`GET /locations`](#get-locations) | Trainline stations and places matching a name, best match first, with the urn codes that /fares accepts. | 5 |
 
 Try each one in the browser on the [Trainline API page](https://maviapi.com/apis/thetrainline?utm_source=github&utm_medium=readme&utm_campaign=sdk-thetrainline).
@@ -177,11 +177,13 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/thetrainline`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/thetrainline`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /fares`
 
-The fare window between two places: origin, destination, the window's dates, its cheapest day and price, and `days`, the list of priced days in date order, each with its cheapest single (one-way) fare and the departure times of the cheapest trains. Days Trainline holds no fare data for may be missing or come back with date and cheapest_price null.
+The fare window between two places: the cheapest single (one-way) fare per day, with the cheapest day and price.
+
+days is in date order, each day with the departure times of the cheapest trains. Days Trainline holds no fare data for may be missing or come back with date and cheapest_price null.
 
 Each successful request uses 5 credits.
 
