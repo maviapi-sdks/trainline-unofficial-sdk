@@ -49,7 +49,7 @@ class TrainlineClient:
         self.base_url = root.rstrip("/") + "/v1/sites/thetrainline"
         self.timeout = timeout
 
-    def fares(self, *, from_: Optional[str] = None, to: Optional[str] = None, date: Optional[str] = None, days: Optional[int] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def fares(self, *, from_: Optional[str] = None, to: Optional[str] = None, date: Optional[str] = None, days: Optional[int] = None, currency: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         The fare window between two places: the cheapest single (one-way) fare per day, with
         the cheapest day and price.
@@ -70,13 +70,21 @@ class TrainlineClient:
             One of: GBP, EUR, USD, CHF, DKK, SEK, NOK
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/fares", {"from": from_, "to": to, "date": date, "days": days, "currency": currency, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/fares", {"from": from_, "to": to, "date": date, "days": days, "currency": currency, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
-    def locations(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def locations(self, *, q: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, fields: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Trainline stations and places matching a name, best match first, with the urn codes
         that /fares accepts.
@@ -87,11 +95,19 @@ class TrainlineClient:
           q (string): search term, a station or place name (e.g. "london", "paris nord")
           limit (integer): Rows in one page, 1 to 200 (default 50)
           offset (integer): Rows to skip before the page starts (default 0)
-          undefined (string)
-          undefined (string)
-          undefined (string)
+          fields (string): Row fields to keep in a list answer, comma separated (at most
+            50). A dot reaches into an object, or into each object of an array (venue.city).
+            A name no row has is a 400 that lists the fields a row has
+          cursor (string): pagination.next_cursor of the previous page, sent with the same
+            other params: the next page of the same stored copy of the list, so a walk never
+            skips or repeats a row when the cache refreshes or the site reorders. A cursor
+            for other params is 400 invalid_cursor; a copy that is gone is 410
+            cursor_expired (start again without cursor)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/locations", {"q": q, "limit": limit, "offset": offset, undefined: undefined, undefined: undefined, undefined: undefined})
+        return self._get("/locations", {"q": q, "limit": limit, "offset": offset, "fields": fields, "cursor": cursor, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}
