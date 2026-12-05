@@ -63,8 +63,9 @@ export interface FaresParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -98,8 +99,9 @@ export interface LocationsParams {
   "cursor"?: string;
   /**
    * Serve a stored answer only when it was read at most this many seconds ago (0 to
-   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
-   * invalid_max_age
+   * 86400); older, the site is read again. Without it a stored answer is served up to
+   * the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value
+   * is 400 invalid_max_age
    */
   "max_age"?: number;
 }
@@ -116,6 +118,10 @@ export declare class TrainlineClient {
    * cheapest_price null.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   from (string): origin, a place or station name (best match is used, as in
@@ -136,8 +142,9 @@ export declare class TrainlineClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   fares(params?: FaresParams): Promise<Record<string, any>>;
   /**
@@ -145,6 +152,10 @@ export declare class TrainlineClient {
    * that /fares accepts.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    *
    * Parameters:
    *   q (string): search term, a station or place name (e.g. "london", "paris nord")
@@ -159,8 +170,9 @@ export declare class TrainlineClient {
    *     for other params is 400 invalid_cursor; a copy that is gone is 410
    *     cursor_expired (start again without cursor)
    *   max_age (integer): Serve a stored answer only when it was read at most this many
-   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-   *     other value is 400 invalid_max_age
+   *     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+   *     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+   *     refresh=true. Any other value is 400 invalid_max_age
    */
   locations(params?: LocationsParams): Promise<Record<string, any>>;
 }

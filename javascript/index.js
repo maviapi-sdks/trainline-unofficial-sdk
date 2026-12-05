@@ -37,6 +37,10 @@ export class TrainlineClient {
    * cheapest_price null.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   fares(params = {}) {
     return this.request("/fares", params, []);
@@ -47,6 +51,10 @@ export class TrainlineClient {
    * that /fares accepts.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   locations(params = {}) {
     return this.request("/locations", params, []);

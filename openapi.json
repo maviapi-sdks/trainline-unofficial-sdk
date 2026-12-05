@@ -25,8 +25,9 @@
       "get": {
         "operationId": "fares",
         "summary": "Fares",
-        "description": "The fare window between two places: the cheapest single (one-way) fare per day, with the cheapest day and price.\n\ndays is in date order, each day with the departure times of the cheapest trains. Days Trainline holds no fare data for may be missing or come back with date and cheapest_price null.\n\nEach successful request uses 5 credits.",
+        "description": "The fare window between two places: the cheapest single (one-way) fare per day, with the cheapest day and price.\n\ndays is in date order, each day with the departure times of the cheapest trains. Days Trainline holds no fare data for may be missing or come back with date and cheapest_price null.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "from",
@@ -417,8 +418,9 @@
       "get": {
         "operationId": "locations",
         "summary": "Locations",
-        "description": "Trainline stations and places matching a name, best match first, with the urn codes that /fares accepts.\n\nEach successful request uses 5 credits.",
+        "description": "Trainline stations and places matching a name, best match first, with the urn codes that /fares accepts.\n\nEach successful request uses 5 credits.\n\nAn answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.",
         "x-credits": 5,
+        "x-maviapi-stored-for": 21600,
         "parameters": [
           {
             "name": "q",
@@ -711,7 +713,7 @@
         "name": "max_age",
         "in": "query",
         "required": false,
-        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.",
+        "description": "Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.",
         "schema": {
           "type": "integer",
           "minimum": 0,
